@@ -1,5 +1,5 @@
 import React, { Suspense } from "react";
-import ReactDOM from "react-dom";
+import ReactDOM from "react-dom/client";
 
 import "bootstrap";
 import "bootstrap/dist/css/bootstrap.css";
@@ -9,7 +9,7 @@ import reportWebVitals from "./reportWebVitals";
 import { BrowserRouter } from "react-router-dom";
 import { RecoilRoot } from "recoil";
 
-ReactDOM.render(
+ReactDOM.createRoot(document.getElementById("root")).render(
     <React.StrictMode>
         <RecoilRoot> {/*For Recoil*/}
             <Suspense fallback={<div>Loading . . .</div>}> {/*For Recoil*/}
@@ -18,8 +18,7 @@ ReactDOM.render(
                 </BrowserRouter>
             </Suspense>
         </RecoilRoot>
-    </React.StrictMode>,
-    document.getElementById("root")
+    </React.StrictMode>
 );
 
 // If you want to start measuring performance in your app, pass a function
